@@ -1,0 +1,4 @@
+[
+  { "name": "Example login issue", "content": "Unable to sign in after password reset.", "priority": "high", "assignee": "Support team", "status": 0, "messages": [{ "text": "Ticket created." }] },
+  { "name": "Example feature question", "content": "Where can I update notification settings?", "priority": "low", "assignee": "", "status": 1, "messages": [] }
+]

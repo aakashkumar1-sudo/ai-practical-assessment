@@ -1,61 +1,13 @@
 import React, { Component } from 'react'
-import jwt_decode from 'jwt-decode'
+import jwtDecode from 'jwt-decode'
 
-class userProfile extends Component {
-  constructor() {
-    super()
-    this.state = {
-      first_name: '',
-      last_name: '',
-      email: '',
-      role:'',
-      errors: {}
-    }
-  }
-
-  componentDidMount() {
-    const token = localStorage.usertoken
-    const decoded = jwt_decode(token)
-    console.log(decoded)
-    this.setState({
-      first_name: decoded.first_name,
-      last_name: decoded.last_name,
-      email: decoded.email,
-      role:decoded.role
-    })
-  }
-
+class UserProfile extends Component {
+  state = { user: null }
+  componentDidMount() { try { this.setState({ user: jwtDecode(localStorage.usertoken) }) } catch (error) { this.props.history.push('/login') } }
   render() {
-    return (
-      <div className="container">
-        <div className="jumbotron mt-5">
-          <div className="col-sm-8 mx-auto">
-            <h1 className="text-center">PROFILE</h1>
-          </div>
-          <table className="table col-md-6 mx-auto">
-            <tbody>
-              <tr>
-                <td>Fist Name</td>
-                <td>{this.state.first_name}</td>
-              </tr>
-              <tr>
-                <td>Last Name</td>
-                <td>{this.state.last_name}</td>
-              </tr>
-              <tr>
-                <td>Email</td>
-                <td>{this.state.email}</td>
-              </tr>
-              <tr>
-                <td>role</td>
-                <td>{this.state.role}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    )
+    const { user } = this.state
+    if (!user) return null
+    return <section className="page-shell profile-page" aria-labelledby="profile-title"><div className="page-heading"><p className="eyebrow">Account</p><h1 id="profile-title">Your profile</h1><p>Your account details and workspace role.</p></div><div className="surface-card profile-card"><div className="profile-avatar">{(user.first_name || user.email || 'U').charAt(0)}</div><dl><div><dt>First name</dt><dd>{user.first_name || '—'}</dd></div><div><dt>Last name</dt><dd>{user.last_name || '—'}</dd></div><div><dt>Email address</dt><dd>{user.email}</dd></div><div><dt>Role</dt><dd>{user.role === 1 ? 'Administrator' : 'Support requester'}</dd></div></dl></div></section>
   }
 }
-
-export default userProfile
+export default UserProfile

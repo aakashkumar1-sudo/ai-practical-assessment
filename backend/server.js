@@ -15,7 +15,7 @@ app.use(
 )
 app.use('/public', express.static('public'));
 
-const mongoURI = ''    //Database 
+const mongoURI = 'mongodb+srv://aakash:aakash123@cluster0.rcmsyku.mongodb.net/aiProject?retryWrites=true&w=majority' 
 
 mongoose
   .connect(

@@ -7,6 +7,10 @@ const dateTr = moment.tz(Date.now(), "Europe/Istanbul");
 
 // Create Schema
 const UserSchema = new Schema({
+  name: {
+    type: String,
+    trim: true
+  },
   first_name: {
     type: String
   },

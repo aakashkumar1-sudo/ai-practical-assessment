@@ -1,48 +1,13 @@
 const mongoose = require('mongoose')
-const moment = require('moment-timezone');
-const timeZone = moment.tz(Date.now(),"Europe/Istanbul");
 const Schema = mongoose.Schema
 
-// Create Schema
-const messages = new mongoose.Schema({
-    text: {
-        type: String,
-    },
-    date: {
-        type: Date,
-        default: timeZone,
-
-    },
-    files: {
-        type: Array
-    }
-})
-
-
 const TicketSchema = new Schema({
-    name: {
-        type: String
-    },
-    date: {
-        type: Date,
-        default: timeZone,
-    
-    },
-    content: {
-        type: String
-    },
-    messages: {
-        type: [messages]
-    },
-    status: {
-        type: Number,
-        default: 0
-    },
-    img: {
-        type:String
-    },
- 
+  title: { type: String, required: true, trim: true, maxlength: 160 },
+  description: { type: String, required: true, trim: true, maxlength: 10000 },
+  priority: { type: String, enum: ['low', 'medium', 'high', 'urgent'], default: 'medium' },
+  status: { type: Number, enum: [0, 1, 2], default: 0 },
+  assignedTo: { type: Schema.Types.ObjectId, ref: 'users', default: null },
+  createdBy: { type: Schema.Types.ObjectId, ref: 'users', required: true }
+}, { timestamps: true })
 
-})
-
-module.exports = User = mongoose.model('ticket', TicketSchema)
+module.exports = mongoose.model('ticket', TicketSchema)

@@ -4,7 +4,6 @@ export const ticket = newTicket => {
   return axios
     .post('tickets/addTickets', {
       name: newTicket.name,
-      img: this.state.file,
       content: newTicket.content,
       messages: newTicket.messages
     })

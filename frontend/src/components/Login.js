@@ -35,16 +35,16 @@ class Login extends Component {
 
   render() {
     return (
-      <div className="container">
-        <div className="row">
-          <div className="col-md-6 mt-5 mx-auto">
-            <form noValidate onSubmit={this.onSubmit}>
-              <h1 className="h3 mb-3 font-weight-normal">Please sign in</h1>
+      <section className="page-shell auth-page">
+            <form className="surface-card auth-card" noValidate onSubmit={this.onSubmit}>
+              <p className="eyebrow">Welcome back</p>
+              <h1>Sign in to SupportDesk</h1>
+              <p className="auth-intro">Manage your support requests in one place.</p>
               <div className="form-group">
                 <label htmlFor="email">Email address</label>
                 <input
                   type="email"
-                  className="form-control"
+                className="form-control"
                   name="email"
                   placeholder="Enter email"
                   value={this.state.email}
@@ -55,7 +55,7 @@ class Login extends Component {
                 <label htmlFor="password">Password</label>
                 <input
                   type="password"
-                  className="form-control"
+                className="form-control"
                   name="password"
                   placeholder="Password"
                   value={this.state.password}
@@ -64,14 +64,12 @@ class Login extends Component {
               </div>
               <button
                 type="submit"
-                className="btn btn-lg btn-primary btn-block"
+                className="button button--primary button--full"
               >
                 Sign in
               </button>
             </form>
-          </div>
-        </div>
-      </div>
+      </section>
     )
   }
 }
