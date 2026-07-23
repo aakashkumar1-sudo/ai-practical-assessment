@@ -1,114 +1,25 @@
+# SupportTicketSystem
 
-# TicketSystem
-Ticket Management System
+A full-stack support-ticket application built with React, Express and MongoDB.
 
-# Used
+## Repository map
 
-- FrontEnd - ReactJS (axios,material-ui/core,bootstrap,devextreme,devextreme-react,jwt-decode,react-bootstrap,react,react-router-dom)
-- Database - MongoDB Atlas
-- BackEnd  - NodeJS  (Express,jsonwebtoken,bcrypt,multer,path,fs,cors,body-parser,mongoose)
+- `frontend/` — React client
+- `backend/` — Express API and Mongoose models
+- `src/` — source-map entry point for this assessment
+- `tests/` — test assets and manual test plan
+- `database/` — schema, seed-data and local setup notes
+- `ai-prompts/` and `tool-specific/` — documented AI-assisted workflow
 
+## Run locally
 
-# Doing
+1. Start MongoDB and configure the backend connection string (see `database/setup-notes.md`).
+2. In `backend/`, run `npm install && npm start`.
+3. In `frontend/`, run `npm install && npm start`.
 
-- Login / Register / Logout   (Authentication)
-- Admin Page / User Page
-- Add / Update Tickets
-- TicketName Filter Tickets
-- Dynamic Search 
-- Add Ticket Message (Admin / User)
-- Home / Profile / Tickets / AddTickets / Logout / Login / Register Page
-- Add İmage File Tickets
+The frontend runs at `http://localhost:3000` and proxies API requests to port 5000.
 
+## Verification
 
-## Running
-# BackEnd
-
-```shell
-   npm run dev && node server.js
-
-```
-
-
-# FrontEnd
-
-```shell
-   npm start 
-
-```
-
-
-
-
-## Login
-
-url : localhost:3000/login
-
-Admin
-
-admin : admin@admin.com
-password : admin
-
-
-User
-
-user : user@user.com
-password : user
-
-
-
-
-## İmages
-
-<h1>HOME PAGE</h1>
-
-[![image](https://i.hizliresim.com/LZgONU.png)](https://hizliresim.com/LZgONU)
-
-<h1>REGISTER PAGE</h1>
-
-[![image](https://i.hizliresim.com/aHYyQf.png)](https://hizliresim.com/aHYyQf)
-
-<h1>LOGIN PAGE</h1>
-
-[![image](https://i.hizliresim.com/dMR2EU.png)](https://hizliresim.com/dMR2EU)
-
-<h1>PROFİLE PAGE</h1>
-
-[![image](https://i.hizliresim.com/pbp7nO.png)](https://hizliresim.com/pbp7nO)
-
-<h1>ADMIN PAGE CHANGE STATUS</h1>
-
-[![image](https://i.hizliresim.com/g0OUMu.png)](https://hizliresim.com/g0OUMu)
-<h1>ADMİN PAGE STATUS FILTERING</h1>
-
-[![image](https://i.hizliresim.com/swWXpf.png)](https://hizliresim.com/swWXpf)
-
-<h1>ADMİN PAGE DYNAMIC SEARCH</h1>
-
-[![image](https://i.hizliresim.com/xHKSit.png)](https://hizliresim.com/xHKSit)
-
-<h1>USER PAGE</h1>
-
-[![image](https://i.hizliresim.com/Y1d6AH.png)](https://hizliresim.com/Y1d6AH)
-
-<h1>ADD MESSAGE</h1>
-
-[![image](https://i.hizliresim.com/55x2oZ.png)](https://hizliresim.com/55x2oZ)
-
-<h1>ADD TICKET PAGE</h1>
-
-[![image](https://i.hizliresim.com/QXvtNs.png)](https://hizliresim.com/QXvtNs)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+`npm --prefix frontend run build` completes successfully. See `test-results.md` for the recorded checks.
+# ai-practical-assessment
